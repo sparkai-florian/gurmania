@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OJQ Gurmania — Promovimi i Kosovës në Greqi dhe Spanjë</title>
+  <style>
+    /* ─── RESET ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --green:        #cfe8c9;
+      --green-deep:   #7fb069;
+      --white:        #fefefe;
+      --black:        #161616;
+      --border:       2px solid #161616;
+      --ff-serif:     Georgia, 'Times New Roman', serif;
+      --ff-sans:      'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    /* ─── BASE ───────────────────────────────────────────────── */
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--ff-serif);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .eyebrow {
+      font-family: var(--ff-sans);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-size: .72rem;
+      color: var(--green-deep);
+      font-weight: 700;
+    }
+
+    /* ─── STICKY HEADER ──────────────────────────────────────── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--white);
+      border-bottom: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 6vw;
+    }
+    .logo {
+      font-family: var(--ff-sans);
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-size: 1.1rem;
+    }
+    .logo span { color: var(--green-deep); }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    nav a {
+      font-family: var(--ff-sans);
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--black);
+      margin-left: 2rem;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 2px;
+      transition: color 0.18s, border-color 0.18s;
+    }
+    nav a:hover { color: var(--green-deep); border-color: var(--green-deep); }
+    .nav-cta {
+      border: var(--border) !important;
+      padding: 0.4rem 1.1rem;
+      border-bottom: var(--border) !important;
+    }
+    .nav-cta:hover {
+      background: var(--black) !important;
+      color: var(--white) !important;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--black); }
+
+    /* ─── HERO ───────────────────────────────────────────────── */
+    .hero {
+      padding: 7rem 6vw 5rem;
+      background:
+        linear-gradient(var(--green) 1px, transparent 1px) 0 0 / 100% 28px,
+        var(--white);
+      border-bottom: var(--border);
+    }
+    .hero .eyebrow { margin-bottom: 2rem; }
+    .hero h1 {
+      font-family: var(--ff-serif);
+      font-size: clamp(2.4rem, 6vw, 4.6rem);
+      font-weight: 400;
+      max-width: 18ch;
+      line-height: 1.08;
+      border-left: 4px solid var(--green-deep);
+      padding-left: 1.4rem;
+      margin-bottom: 2rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--green-deep); }
+    .hero-sub {
+      max-width: 60ch;
+      font-size: 1.1rem;
+      color: #333;
+      padding-left: 1.45rem;
+      margin-bottom: 2.5rem;
+      font-family: var(--ff-serif);
+    }
+    .hero-actions {
+      padding-left: 1.45rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      font-family: var(--ff-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border: var(--border);
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+      display: inline-block;
+    }
+    .btn-dark { background: var(--black); color: var(--white); }
+    .btn-dark:hover { background: #2a2a2a; }
+    .btn-outline { background: transparent; color: var(--black); }
+    .btn-outline:hover { background: var(--black); color: var(--white); }
+
+    /* ─── STATS STRIP ─────────────────────────────────────────── */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: var(--border);
+    }
+    .stat-box {
+      padding: 2rem 2rem;
+      border-right: var(--border);
+    }
+    .stat-box:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--ff-serif);
+      font-size: 2.8rem;
+      font-weight: 400;
+      color: var(--green-deep);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .stat-label {
+      font-family: var(--ff-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-bottom: 0.2rem;
+    }
+    .stat-desc {
+      font-family: var(--ff-sans);
+      font-size: 0.78rem;
+      color: #666;
+      line-height: 1.4;
+    }
+
+    /* ─── SECTIONS ────────────────────────────────────────────── */
+    section { padding: 5rem 6vw; border-bottom: var(--border); }
+    section:last-of-type { border-bottom: none; }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+      padding-bottom: 1.2rem;
+      border-bottom: var(--border);
+    }
+    .section-num {
+      font-family: var(--ff-sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green-deep);
+    }
+    .section-title {
+      font-family: var(--ff-serif);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 400;
+      color: var(--black);
+    }
+    .section-sub {
+      font-family: var(--ff-sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #888;
+      margin-left: auto;
+    }
+
+    /* ─── ABOUT ──────────────────────────────────────────────── */
+    .about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+    .about p { margin-bottom: 1.4rem; font-size: 1.02rem; color: #222; }
+    .about .lead {
+      font-size: 1.45rem;
+      font-style: italic;
+      border-bottom: 2px solid var(--green);
+      padding-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .about-cities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.4rem;
+    }
+    .city-chip {
+      font-family: var(--ff-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: var(--border);
+      padding: 0.35rem 0.8rem;
+      color: var(--black);
+      background: var(--green);
+    }
+
+    /* ─── PROJECTS ────────────────────────────────────────────── */
+    .projects { background: var(--green); }
+    .projects .section-header { border-bottom-color: var(--black); }
+    .project-list { display: flex; flex-direction: column; gap: 0; }
+    .project {
+      background: var(--white);
+      border: var(--border);
+      padding: 2.5rem;
+      margin-bottom: 1.5rem;
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 2rem;
+    }
+    .project:last-child { margin-bottom: 0; }
+    .project-num {
+      font-family: var(--ff-sans);
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: var(--green-deep);
+      line-height: 1;
+    }
+    .project h3 {
+      font-family: var(--ff-serif);
+      font-size: 1.4rem;
+      margin-bottom: .7rem;
+      font-weight: 400;
+      line-height: 1.25;
+    }
+    .project p { color: #333; margin-bottom: .8rem; font-size: 0.97rem; }
+    .tag-list { margin-top: 1rem; display: flex; gap: .6rem; flex-wrap: wrap; }
+    .tag-list li {
+      list-style: none;
+      border: 1px solid var(--green-deep);
+      color: var(--green-deep);
+      font-family: var(--ff-sans);
+      font-size: .72rem;
+      padding: .3rem .7rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-weight: 600;
+    }
+    .meta-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.2rem;
+      font-family: var(--ff-sans);
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .meta-row span {
+      border: 1px solid var(--black);
+      padding: .32rem .75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .meta-row span::before {
+      content: '';
+      width: 5px; height: 5px;
+      background: var(--green-deep);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .coming-soon .meta-row span { border-style: dashed; }
+    /* project photo gallery */
+    .project-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-top: var(--border);
+      margin-top: 1.8rem;
+      grid-column: 1 / -1;
+    }
+    .project-photos img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: center top;
+      border-right: var(--border);
+      display: block;
+    }
+    .project-photos img:last-child { border-right: none; }
+    .project-photo-single {
+      border-top: var(--border);
+      margin-top: 1.8rem;
+      grid-column: 1 / -1;
+    }
+    .project-photo-single img {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    @media (max-width: 600px) {
+      .project-photos { grid-template-columns: 1fr; }
+      .project-photos img { border-right: none; border-bottom: var(--border); height: 200px; }
+      .project-photos img:last-child { border-bottom: none; }
+    }
+
+    /* ─── PARTNERS ────────────────────────────────────────────── */
+    .partners-section { background: var(--green); }
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: var(--border);
+      border-left: var(--border);
+    }
+    .partner-box {
+      border-right: var(--border);
+      border-bottom: var(--border);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      text-align: center;
+      background: var(--white);
+      min-height: 130px;
+      transition: background 0.18s;
+    }
+    .partner-box:hover { background: var(--green); }
+    .partner-icon { font-size: 1.5rem; line-height: 1; }
+    .partner-name {
+      font-family: var(--ff-sans);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--black);
+      line-height: 1.4;
+    }
+    .partner-type {
+      font-family: var(--ff-sans);
+      font-size: 0.63rem;
+      color: #777;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ─── CONTACT STRIP ───────────────────────────────────────── */
+    .contact-strip {
+      background: var(--green);
+      border-bottom: var(--border);
+      padding: 4rem 6vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .contact-strip-title {
+      font-family: var(--ff-serif);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 400;
+      font-style: italic;
+      max-width: 42ch;
+    }
+    .contact-strip-title em { color: var(--green-deep); font-style: italic; }
+    .contact-strip-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* ─── FOOTER ──────────────────────────────────────────────── */
+    footer {
+      background: var(--black);
+      color: #b0b0b0;
+      padding: 4rem 6vw 2rem;
+      font-family: var(--ff-sans);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 0;
+      border: 1px solid #2a2a2a;
+      margin-bottom: 2.5rem;
+    }
+    .footer-col {
+      padding: 2.2rem 2rem;
+      border-right: 1px solid #2a2a2a;
+    }
+    .footer-col:last-child { border-right: none; }
+    .footer-wordmark {
+      font-family: var(--ff-sans);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+    .footer-wordmark span { color: var(--green-deep); }
+    .footer-tagline {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: #888;
+      line-height: 1.6;
+      margin-bottom: 0.6rem;
+    }
+    .footer-col-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--green-deep);
+      margin-bottom: 1.4rem;
+    }
+    .footer-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+    .footer-list li { font-size: 0.86rem; color: #999; line-height: 1.5; }
+    .footer-list li strong {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ccc;
+      margin-bottom: 0.15rem;
+    }
+    .footer-list a { color: #999; transition: color 0.18s; }
+    .footer-list a:hover { color: var(--green-deep); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid #222;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-copy { font-size: 0.72rem; color: #555; letter-spacing: 0.08em; }
+    .footer-eu { font-size: 0.7rem; color: #555; letter-spacing: 0.06em; text-align: right; font-style: italic; }
+
+    /* ─── MOBILE ──────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      header { padding: 1rem 1.5rem; }
+      nav { display: none; }
+      nav.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 64px; left: 0; right: 0;
+        background: var(--white);
+        border-bottom: var(--border);
+        padding: 1.5rem;
+        gap: 1.2rem;
+        align-items: flex-start;
+        z-index: 199;
+      }
+      nav.open a { margin-left: 0; }
+      .hamburger { display: flex; }
+      .hero { padding: 4rem 1.5rem 3rem; }
+      .hero h1 { font-size: 2.2rem; }
+      section { padding: 3.5rem 1.5rem; }
+      .stats-strip { grid-template-columns: 1fr 1fr; }
+      .stat-box { border-bottom: var(--border); }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .project { grid-template-columns: 1fr; }
+      .project-num { font-size: 2.5rem; }
+      .partners-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-col { border-right: none; border-bottom: 1px solid #2a2a2a; }
+      .footer-col:last-child { border-bottom: none; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .footer-eu { text-align: center; }
+      .contact-strip { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 560px) {
+      .stats-strip { grid-template-columns: 1fr; }
+      .partners-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .btn { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ HEADER ═══════════════════════════════════════════════ -->
+  <header>
+    <div class="logo">OJQ <span>GURMANIA</span></div>
+    <nav id="nav">
+      <a href="#rreth">Rreth Nesh</a>
+      <a href="#projektet">Projektet</a>
+      <a href="#partneret">Partnerët</a>
+      <a href="#kontakti" class="nav-cta">Kontakt</a>
+    </nav>
+    <div class="hamburger" onclick="toggleNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- ═══ HERO ══════════════════════════════════════════════════ -->
+  <section class="hero">
+    <p class="eyebrow">Kosovë &mdash; Evropë &mdash; Rini</p>
+    <h1>Kultura që na <em>Bashkon</em>.<br>Rinia që na <em>Udhëheq</em>.</h1>
+    <p class="hero-sub">
+      OJQ Gurmania është një organizatë që beson se kultura nuk është vetëm trashëgimi e së kaluarës,
+      por një urë që lidh njerëzit, identitetet dhe të ardhmen — nga Prishtina deri në Athinë, Selanik,
+      Madrid dhe Barcelonë.
+    </p>
+    <div class="hero-actions">
+      <a href="#projektet" class="btn btn-dark">Shiko Projektet</a>
+      <a href="#rreth" class="btn btn-outline">Rreth Nesh</a>
+    </div>
+  </section>
+
+  <!-- ═══ STATS STRIP ═══════════════════════════════════════════ -->
+  <div class="stats-strip">
+    <div class="stat-box">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Shtete Partnere</div>
+      <div class="stat-desc">Greqia dhe Spanja — anëtare të BE-së</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Qytete Kryesore</div>
+      <div class="stat-desc">Athinë · Selanik · Madrid · Barcelonë</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">12+</div>
+      <div class="stat-label">Aktivitete</div>
+      <div class="stat-desc">Ekspozita, delegacione, partneritete</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">300+</div>
+      <div class="stat-label">Të Rinj Përfitues</div>
+      <div class="stat-desc">Pjesëmarrës nga Kosova dhe Evropa</div>
+    </div>
+  </div>
+
+  <!-- ═══ ABOUT ══════════════════════════════════════════════════ -->
+  <section class="about" id="rreth">
+    <div class="section-header">
+      <span class="section-num">—01</span>
+      <h2 class="section-title">Rreth OJQ Gurmania</h2>
+      <span class="section-sub">Misioni &amp; Qëllimi</span>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p class="lead">
+          Përmes artit, edukimit, dialogut dhe angazhimit qytetar, OJQ Gurmania krijon hapësira
+          ku të rinjtë bëhen zëri i ndryshimit dhe ambasadorët e vlerave që përfaqësojnë Kosovën në Evropë.
+        </p>
+        <div class="about-cities" style="margin-top:2rem;">
+          <span class="city-chip">Prishtinë</span>
+          <span class="city-chip">Athinë</span>
+          <span class="city-chip">Selanik</span>
+          <span class="city-chip">Madrid</span>
+          <span class="city-chip">Barcelonë</span>
+        </div>
+      </div>
+      <div>
+        <p>
+          Ne besojmë se çdo traditë e ruajtur, çdo ide e re dhe çdo iniciativë rinore është një hap
+          drejt një shoqërie më të hapur, më kreative dhe më të bashkuar. Për këtë arsye, OJQ Gurmania
+          zhvillon projekte që promovojnë trashëgiminë kulturore, fuqizojnë të rinjtë, nxisin dialogun
+          ndërkulturor dhe ndërtojnë ura bashkëpunimi me partnerë vendorë dhe ndërkombëtarë.
+        </p>
+        <p>
+          Për ne, kultura është një gjuhë universale që tejkalon kufijtë, ndërsa rinia është forca
+          që e shndërron vizionin në veprim. Duke investuar në kreativitet, inovacion dhe pjesëmarrje
+          aktive, OJQ Gurmania kontribuon në ndërtimin e një imazhi dinjitoz të Kosovës në Evropë dhe
+          më gjerë.
+        </p>
+        <p>
+          OJQ Gurmania është më shumë se një organizatë. Është një komunitet njerëzish që besojnë se
+          identiteti kulturor forcohet kur ndahet me të tjerët, se e kaluara merr kuptim kur frymëzon
+          të ardhmen, dhe se të rinjtë janë pasuria më e madhe për zhvillimin e një shoqërie demokratike,
+          të qëndrueshme dhe me orientim evropian.
+        </p>
+        <p>
+          Çdo projekt që realizon OJQ Gurmania është një hap drejt promovimit të kulturës, mbështetjes
+          së rinisë dhe përfaqësimit të Kosovës me dinjitet, profesionalizëm dhe krenari në arenën
+          ndërkombëtare.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PROJECTS ══════════════════════════════════════════════ -->
+  <section class="projects" id="projektet">
+    <div class="section-header">
+      <span class="section-num">—02</span>
+      <h2 class="section-title">Projektet dhe Aktivitetet</h2>
+      <span class="section-sub">2025–2026</span>
+    </div>
+    <div class="project-list">
+
+      <div class="project">
+        <div class="project-num">01</div>
+        <div>
+          <h3>Promovimi i Kosovës në Greqi dhe Spanjë</h3>
+          <p>
+            Ekspozitë e hapur publike e artit kosovar bashkëkohor, fotografisë dokumentare dhe artizanatit
+            tradicional, e organizuar në qytetet kryesore të Greqisë dhe Spanjës. Aktiviteti do të sjellë
+            artistë dhe artizanë nga Kosova, duke ofruar një panoramë autentike të kreativitetit dhe
+            trashëgimisë sonë kombëtare para audiencës europiane. Ndërtimi i urave kulturore dypalëshe
+            nëpërmjet dialogut, artit dhe kontaktit të drejtpërdrejtë me komunitetin lokal.
+          </p>
+          <ul class="tag-list">
+            <li>Diplomaci Kulturore</li><li>Arte Vizuale</li><li>Greqi</li><li>Spanjë</li>
+          </ul>
+          <div class="meta-row">
+            <span>2026</span>
+            <span>Athinë · Selanik · Madrid · Barcelonë</span>
+          </div>
+        </div>
+        <div class="project-photos">
+          <img src="/img/photo1.jpg" alt="Takime dhe bashkëpunim në terren — Greqi" />
+          <img src="/img/photo2.jpg" alt="Promovimi i Kosovës në rrugët europiane" />
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-num">02</div>
+        <div>
+          <h3>Delegacioni Rinor Kosovar në Madrid dhe Barcelonë</h3>
+          <p>
+            Vizitë studimore dhe avokuese e 20 të rinjve kosovarë (18–30 vjeç) në organizata rinie,
+            institucione kulturore dhe struktura të shoqërisë civile spanjolle. Delegacioni do të takohet
+            me zyrtarë të ambasadave, organizata spanjolle pro-europiane dhe grupet e diasporës kosovare
+            në Spanjë, duke avokuar për integrimin europian të Kosovës.
+          </p>
+          <ul class="tag-list">
+            <li>Shkëmbim Rinor</li><li>Avokim</li><li>Spanjë</li><li>Evropë</li>
+          </ul>
+          <div class="meta-row">
+            <span>Prill 2026</span>
+            <span>Madrid · Barcelonë, ES</span>
+            <span>7 Ditë</span>
+          </div>
+        </div>
+        <div class="project-photo-single">
+          <img src="/img/poster.jpg" alt="Posteri zyrtar i projektit — OJQ Gurmania" />
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-num">03</div>
+        <div>
+          <h3>Takimet e Partneritetit me OJQ dhe Ambasada në Selanik</h3>
+          <p>
+            Seancë takimesh bilaterale me organizatat joqeveritare lokale të Selanikut dhe përfaqësuesit
+            diplomatikë të akredituar në Greqi. Fokusi: nënshkrimi i marrëveshjeve bashkëpunimi,
+            shkëmbimi i praktikave më të mira dhe krijimi i rrjetit të partnerëve institucionalë
+            për projektet e ardhshme kulturore dhe të diasporës.
+          </p>
+          <ul class="tag-list">
+            <li>Partneritet</li><li>Institucional</li><li>Greqi</li>
+          </ul>
+          <div class="meta-row">
+            <span>Maj 2026</span>
+            <span>Selanik, GR</span>
+            <span>2 Ditë</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-num">04</div>
+        <div>
+          <h3>Nata e Kulturës Kosovare në Barcelonë</h3>
+          <p>
+            Event kulturor një-nator me muzikë tradicionale dhe bashkëkohore kosovare, gastronomi,
+            kinema të shkurtër dokumentare dhe panel-diskutim me artistë, diplomatë dhe përfaqësues
+            të OJQ-ve. Bashkëpunim me qendrën kulturore katalunase dhe organizatat e diasporës
+            shqiptare në Barcelonë.
+          </p>
+          <ul class="tag-list">
+            <li>Diplomaci Kulturore</li><li>Muzikë</li><li>Gastronomi</li><li>Spanjë</li>
+          </ul>
+          <div class="meta-row">
+            <span>Qershor 2026</span>
+            <span>Barcelonë, ES</span>
+            <span>1 Natë</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-num">05</div>
+        <div>
+          <h3>Programi i Stazhistëve: Të Rinjtë Kosovarë në OJQ Greke</h3>
+          <p>
+            Program stazhi 3-mujor që mundëson 10 të rinjve kosovarë të punojnë krah për krah me
+            OJQ-të greke aktive në fushën e mjedisit, të drejtave të njeriut dhe kulturës.
+            Pjesëmarrësit kthehen si ambasadorë rinorë të marrëdhënieve greko-kosovare dhe si
+            profesionistë të formuar në standarde europiane.
+          </p>
+          <ul class="tag-list">
+            <li>Shkëmbim Rinor</li><li>Stazh</li><li>Greqi</li><li>Evropë</li>
+          </ul>
+          <div class="meta-row">
+            <span>Shtator–Nëntor 2026</span>
+            <span>Athinë, GR</span>
+            <span>3 Muaj</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project coming-soon">
+        <div class="project-num">06</div>
+        <div>
+          <h3>Konferenca Përmbyllëse: "Kosova dhe Europa — Arritjet dhe Hapat Përpara"</h3>
+          <p>
+            Konferencë ndërkombëtare me dy ditë sesionesh në Prishtinë, ku mblidhen të gjithë
+            partnerët e projektit nga Greqia, Spanja dhe Kosova. Do të ftojë zyrtarë qeveritarë,
+            përfaqësues të Delegacionit të BE-së dhe mediat rajonale për t'u dhënë jehonë
+            ndërkombëtare arritjeve të projektit.
+          </p>
+          <ul class="tag-list">
+            <li>Konferencë</li><li>Ndërkombëtare</li><li>Kosovë</li><li>Media &amp; Avokim</li>
+          </ul>
+          <div class="meta-row">
+            <span>Dhjetor 2026</span>
+            <span>Prishtinë, XK</span>
+            <span>2 Ditë</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ PARTNERS ═══════════════════════════════════════════════ -->
+  <section class="partners-section" id="partneret">
+    <div class="section-header">
+      <span class="section-num">—03</span>
+      <h2 class="section-title">Partnerët dhe Mbështetësit</h2>
+      <span class="section-sub">Institucionale &amp; Civile</span>
+    </div>
+    <div class="partners-grid">
+      <div class="partner-box">
+        <div class="partner-icon">🏛️</div>
+        <div class="partner-name">Ambasada e Kosovës në Greqi</div>
+        <div class="partner-type">Partner Institucional</div>
+      </div>
+      <div class="partner-box">
+        <div class="partner-icon">🏛️</div>
+        <div class="partner-name">Ambasada e Kosovës në Spanjë</div>
+        <div class="partner-type">Partner Institucional</div>
+      </div>
+      <div class="partner-box">
+        <div class="partner-icon">🇬🇷</div>
+        <div class="partner-name">Dhoma e Tregtisë Greke</div>
+        <div class="partner-type">Partner Ekonomik</div>
+      </div>
+      <div class="partner-box">
+        <div class="partner-icon">🇪🇸</div>
+        <div class="partner-name">Red de Jóvenes Europeos</div>
+        <div class="partner-type">Partner Rinor — Spanjë</div>
+      </div>
+      <div class="partner-box">
+        <div class="partner-icon">🌍</div>
+        <div class="partner-name">Delegacioni i BE-së në Kosovë</div>
+        <div class="partner-type">Partner Europian</div>
+      </div>
+      <div class="partner-box">
+        <div class="partner-icon">🎨</div>
+        <div class="partner-name">Qendra Kulturore e Athinës</div>
+        <div class="partner-type">Partner Kulturor — Greqi</div>
+      </div>
+      <div class="partner-box">
+        <div class="partner-icon">📚</div>
+        <div class="partner-name">Ministria e Kulturës, RKS</div>
+        <div class="partner-type">Mbështetës Qeveritar</div>
+      </div>
+      <div class="partner-box">
+        <div class="partner-icon">🤝</div>
+        <div class="partner-name">Bëhu Partner</div>
+        <div class="partner-type">Na Kontaktoni</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTACT STRIP ══════════════════════════════════════════ -->
+  <section class="contact-strip" id="kontakti">
+    <div>
+      <h2 class="contact-strip-title">
+        Doni të bëheni pjesë e kësaj nisme<br><em>pro-europiane dhe rinore?</em>
+      </h2>
+      <p style="font-family:var(--ff-sans);font-size:0.88rem;color:#2a2a2a;margin-top:1rem;max-width:48ch;">
+        Jeni OJQ, institucion kulturor, apo i ri kosovar me dëshirë të kontribuoni?
+        Na shkruani dhe gjeni rrugën tuaj.
+      </p>
+    </div>
+    <div class="contact-strip-actions">
+      <a href="mailto:gurmaniaf@gmail.com" class="btn btn-dark">Na Shkruani</a>
+      <a href="https://api.whatsapp.com/send/?phone=38345788688" target="_blank" rel="noopener" class="btn btn-outline">Na Kontaktoni</a>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ════════════════════════════════════════════════ -->
+  <footer id="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-wordmark">OJQ <span>Gurmania</span></div>
+        <p class="footer-tagline">Kultura që na Bashkon.<br>Rinia që na Udhëheq.</p>
+        <p style="font-size:0.82rem;color:#666;margin-top:0.5rem;line-height:1.55;">
+          Organizatë Joqeveritare e angazhuar në diplomacinë rinore,
+          promovimin kulturor dhe integrimin europian të Kosovës.
+        </p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-label">Kontakti</div>
+        <ul class="footer-list">
+          <li>
+            <strong>Email</strong>
+            <a href="mailto:gurmaniaf@gmail.com">gurmaniaf@gmail.com</a>
+          </li>
+          <li>
+            <strong>Telefon</strong>
+            <a href="tel:+38345788688">+383 45 788 688</a>
+          </li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-label">Vendndodhja</div>
+        <p style="font-size:1.4rem;margin-bottom:0.5rem;">📍</p>
+        <p style="color:#ccc;font-size:0.9rem;font-weight:600;margin-bottom:0.2rem;">Prishtinë</p>
+        <p style="color:#777;font-size:0.8rem;">Republika e Kosovës</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 OJQ Gurmania. Të gjitha të drejtat e rezervuara.</p>
+      <p class="footer-eu">Kosova — nga zemra e Ballkanit drejt Evropës.</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav() {
+      document.getElementById('nav').classList.toggle('open');
+    }
+    document.querySelectorAll('#nav a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.getElementById('nav').classList.remove('open');
+      });
+    });
+  </script>
+
+</body>
+</html>

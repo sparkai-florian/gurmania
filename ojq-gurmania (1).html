@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OJQ Gurmania — Kultura që na Bashkon</title>
+<style>
+  :root{
+    --green:#cfe8c9;
+    --green-deep:#7fb069;
+    --black:#161616;
+    --white:#fefefe;
+    --line:#161616;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--white);
+    color:var(--black);
+    font-family:'Georgia','Times New Roman',serif;
+    line-height:1.6;
+  }
+  .eyebrow{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-size:.72rem;
+    color:var(--green-deep);
+    font-weight:700;
+  }
+  header{
+    border-bottom:2px solid var(--line);
+    padding:1.2rem 6vw;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    background:var(--white);
+    z-index:10;
+  }
+  .logo{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-weight:800;
+    letter-spacing:.05em;
+    font-size:1.1rem;
+  }
+  .logo span{color:var(--green-deep);}
+  nav a{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:.8rem;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--black);
+    text-decoration:none;
+    margin-left:2rem;
+  }
+  nav a:hover{color:var(--green-deep);}
+
+  .hero{
+    padding:7rem 6vw 5rem;
+    background:
+      linear-gradient(var(--green) 1px, transparent 1px) 0 0/100% 28px,
+      var(--white);
+    position:relative;
+    border-bottom:2px solid var(--line);
+  }
+  .hero h1{
+    font-size:clamp(2.4rem,6vw,4.6rem);
+    font-weight:400;
+    max-width:14ch;
+    line-height:1.08;
+    border-left:4px solid var(--green-deep);
+    padding-left:1.4rem;
+  }
+  .hero h1 em{font-style:italic;color:var(--green-deep);}
+  .hero-sub{
+    margin-top:2rem;
+    max-width:60ch;
+    font-size:1.1rem;
+    color:#333;
+    padding-left:1.45rem;
+  }
+
+  section{padding:5rem 6vw;border-bottom:2px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .about{background:var(--white);}
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:4rem;
+  }
+  .about p{margin-bottom:1.4rem;font-size:1.02rem;color:#222;}
+  .about .lead{
+    font-size:1.5rem;
+    font-style:italic;
+    border-bottom:2px solid var(--green);
+    padding-bottom:2rem;
+  }
+
+  .projects{background:var(--green);}
+  .projects h2{
+    font-size:clamp(1.8rem,4vw,2.6rem);
+    margin-bottom:3rem;
+    border-bottom:3px solid var(--black);
+    display:inline-block;
+    padding-bottom:.4rem;
+  }
+  .project-list{display:flex;flex-direction:column;gap:0;}
+  .project{
+    background:var(--white);
+    border:2px solid var(--line);
+    padding:2.5rem;
+    margin-bottom:2rem;
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:2rem;
+  }
+  .project-num{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:3rem;
+    font-weight:800;
+    color:var(--green-deep);
+    line-height:1;
+  }
+  .project h3{font-size:1.5rem;margin-bottom:.8rem;font-weight:400;}
+  .project p{color:#333;margin-bottom:.8rem;}
+  .meta-row{
+    display:flex;
+    gap:1.5rem;
+    flex-wrap:wrap;
+    margin-top:1.2rem;
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:.78rem;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+  }
+  .meta-row span{
+    border:1px solid var(--black);
+    padding:.35rem .8rem;
+  }
+  .tag-list{margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap;}
+  .tag-list li{
+    list-style:none;
+    border:1px solid var(--green-deep);
+    color:var(--green-deep);
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:.75rem;
+    padding:.3rem .7rem;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+  }
+  .coming-soon{
+    opacity:.85;
+  }
+  .coming-soon .meta-row span{
+    border-style:dashed;
+  }
+
+  footer{
+    background:var(--black);
+    color:var(--white);
+    padding:3rem 6vw;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:2rem;
+    font-family:'Helvetica Neue',Arial,sans-serif;
+  }
+  footer .col h4{
+    font-size:.8rem;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--green);
+    margin-bottom:.8rem;
+  }
+  footer p, footer a{color:#ddd;font-size:.9rem;text-decoration:none;}
+  footer a:hover{color:var(--green);}
+
+  @media(max-width:760px){
+    .about-grid{grid-template-columns:1fr;}
+    .project{grid-template-columns:1fr;}
+    nav{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">OJQ <span>GURMANIA</span></div>
+  <nav>
+    <a href="#about">Rreth Nesh</a>
+    <a href="#projects">Projektet</a>
+    <a href="#footer">Kontakt</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">Kosovë — Evropë — Rini</p>
+  <h1>Kultura që na <em>Bashkon</em>. Rinia që na <em>Udhëheq</em>.</h1>
+  <p class="hero-sub">OJQ Gurmania është një organizatë që beson se kultura nuk është vetëm trashëgimi e së kaluarës, por një urë që lidh njerëzit, identitetet dhe të ardhmen.</p>
+</section>
+
+<section class="about" id="about">
+  <div class="about-grid">
+    <div>
+      <p class="lead">Përmes artit, edukimit, dialogut dhe angazhimit qytetar, OJQ Gurmania krijon hapësira ku të rinjtë bëhen zëri i ndryshimit dhe ambasadorët e vlerave që përfaqësojnë Kosovën në Evropë.</p>
+    </div>
+    <div>
+      <p>Ne besojmë se çdo traditë e ruajtur, çdo ide e re dhe çdo iniciativë rinore është një hap drejt një shoqërie më të hapur, më kreative dhe më të bashkuar. Për këtë arsye, OJQ Gurmania zhvillon projekte që promovojnë trashëgiminë kulturore, fuqizojnë të rinjtë, nxisin dialogun ndërkulturor dhe ndërtojnë ura bashkëpunimi me partnerë vendorë dhe ndërkombëtarë.</p>
+      <p>Për ne, kultura është një gjuhë universale që tejkalon kufijtë, ndërsa rinia është forca që e shndërron vizionin në veprim. Duke investuar në kreativitet, inovacion dhe pjesëmarrje aktive, OJQ Gurmania kontribuon në ndërtimin e një imazhi dinjitoz të Kosovës në Evropë dhe më gjerë.</p>
+      <p>OJQ Gurmania është më shumë se një organizatë. Është një komunitet njerëzish që besojnë se identiteti kulturor forcohet kur ndahet me të tjerët, se e kaluara merr kuptim kur frymëzon të ardhmen, dhe se të rinjtë janë pasuria më e madhe për zhvillimin e një shoqërie demokratike, të qëndrueshme dhe me orientim evropian.</p>
+      <p>Çdo projekt që realizon OJQ Gurmania është një hap drejt promovimit të kulturës, mbështetjes së rinisë dhe përfaqësimit të Kosovës me dinjitet, profesionalizëm dhe krenari në arenën ndërkombëtare.</p>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <h2>Projektet Tona</h2>
+  <div class="project-list">
+
+    <div class="project">
+      <div class="project-num">01</div>
+      <div>
+        <h3>Arti dhe Kreativiteti Publik si Pasuri e Përgjithshme në Istog</h3>
+        <p>OJQ Gurmania ka kënaqësinë të ftojë qytetarët e Istogut në një ngjarje të veçantë që do të theksojë rëndësinë e artit dhe kreativitetit publik si pasuri e përbashkët për komunitetin.</p>
+        <p>Aktivitetet përfshijnë ekspozitë arti me punime nga artistët lokalë, punëtori për krijim artistik dhe aktivitete interaktive për të rinjtë, si dhe diskutime dhe reflektime mbi artin dhe rolin e tij në shoqëri. Ngjarja financohet nga Ministria e Rinisë, Kulturës dhe Sporteve.</p>
+        <ul class="tag-list">
+          <li>Art Publik</li><li>Rini</li><li>Komunitet</li>
+        </ul>
+        <div class="meta-row">
+          <span>16.12.2024 — 13:00</span>
+          <span>Restaurant Rozafa, Banje</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project coming-soon">
+      <div class="project-num">02</div>
+      <div>
+        <h3>Promovimi i Kosovës në Greqi dhe Spanjë</h3>
+        <p>Një nismë e re e OJQ Gurmania për të ndërtuar ura kulturore dhe bashkëpunimi mes Kosovës dhe komuniteteve në Greqi dhe Spanjë, duke promovuar trashëgiminë, krijimtarinë dhe rininë kosovare në skenën evropiane.</p>
+        <ul class="tag-list">
+          <li>Diplomaci Kulturore</li><li>Evropë</li><li>Shkëmbim Rinor</li>
+        </ul>
+        <div class="meta-row">
+          <span>Së shpejti</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="col">
+    <h4>OJQ Gurmania</h4>
+    <p>Kultura që na Bashkon.<br>Rinia që na Udhëheq.</p>
+  </div>
+  <div class="col">
+    <h4>Kontakt</h4>
+    <a href="mailto:info@gurmania.org">info@gurmania.org</a><br>
+    <a href="#">Facebook</a> · <a href="#">Instagram</a>
+  </div>
+  <div class="col">
+    <h4>Vendndodhja</h4>
+    <p>Istog, Kosovë</p>
+  </div>
+</footer>
+
+</body>
+</html>
